@@ -1,0 +1,23 @@
+# Cloud Native Buildpacks settings (pack build / gcr.io/buildpacks/builder).
+[build]
+exclude = [
+  ".git",
+  ".venv",
+  "tests",
+  "deployment",
+  "deploy",
+  "docs",
+  "scripts",
+  "evals",
+  ".env",
+]
+
+[[build.env]]
+name = "GOOGLE_PYTHON_PACKAGE_MANAGER"
+value = "uv"
+
+# Google buildpacks (builder google-22) read GOOGLE_PYTHON_VERSION; google-24 has only 3.13+;
+# pyproject.toml allows >=3.11,<3.13.
+[[build.env]]
+name = "GOOGLE_PYTHON_VERSION"
+value = "3.11"
